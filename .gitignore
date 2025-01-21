@@ -1,0 +1,14 @@
+.classpath
+.project
+.settings/
+
+/bin/
+
+.DS_Store
+Thumbs.db
+
+*.log
+
+*.tmp
+*.swp
+*.bak
