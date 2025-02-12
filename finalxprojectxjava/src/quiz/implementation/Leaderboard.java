@@ -8,99 +8,160 @@ import java.util.List;
 import java.util.ArrayList;
 import db.connection.tester.DatabaseConnection;
 
+/**
+ * The {@code Leaderboard} class represents the leaderboard window of the QuizUp
+ * application. It displays players' scores categorized by difficulty level. The
+ * data is fetched from a database and presented in a GUI using Swing
+ * components.
+ */
 public class Leaderboard extends JFrame {
-    
-    private static final long serialVersionUID = 1L;
-    private JPanel contentPane;
 
-    public Leaderboard() {
-        setTitle("QuizUp - Leaderboard");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setExtendedState(JFrame.MAXIMIZED_BOTH);
-        
-        contentPane = new JPanel();
-        contentPane.setLayout(new GridBagLayout());
-        contentPane.setBackground(new Color(25, 25, 25));
-        setContentPane(contentPane);
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
 
-        loadLeaderboard();
-    }
+	/**
+	 * Constructs the Leaderboard frame, setting up the UI layout and loading the
+	 * leaderboard data.
+	 */
 
-    private void loadLeaderboard() {
-        Map<String, List<PlayerScore>> leaderboardData = new HashMap<>();
+	public Leaderboard() {
+		setTitle("QuizUp - Leaderboard");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(
-                     "SELECT name, total_score, difficulty FROM players ORDER BY difficulty, total_score DESC")) {
+		JPanel mainPanel = new JPanel(new BorderLayout());
+		mainPanel.setBackground(Color.WHITE);
+		setContentPane(mainPanel);
 
-            ResultSet rs = stmt.executeQuery();
+		JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		topPanel.setBackground(Color.WHITE);
 
-            while (rs.next()) {
-                String username = rs.getString("name");
-                int totalScore = rs.getInt("total_score");
-                String difficulty = rs.getString("difficulty");
+		JButton backButton = new JButton("←");
+		backButton.setFont(new Font("Arial", Font.BOLD, 18));
+		backButton.setBackground(new Color(200, 0, 0));
+		backButton.setForeground(Color.WHITE);
+		backButton.setFocusPainted(false);
+		backButton.setBorderPainted(false);
+		backButton.setPreferredSize(new Dimension(70, 30));
+		backButton.addActionListener(e -> {
+			dispose();
+			new UserHomepage().setVisible(true);
+		});
 
-                leaderboardData
-                        .computeIfAbsent(difficulty, k -> new ArrayList<>())
-                        .add(new PlayerScore(username, totalScore));
-            }
+		topPanel.add(backButton);
+		mainPanel.add(topPanel, BorderLayout.NORTH);
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Error loading leaderboard data.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
+		contentPane = new JPanel(new GridBagLayout());
+		contentPane.setBackground(Color.WHITE);
+		mainPanel.add(contentPane, BorderLayout.CENTER);
 
-        displayLeaderboard(leaderboardData);
-    }
+		loadLeaderboard();
+	}
 
-    private void displayLeaderboard(Map<String, List<PlayerScore>> leaderboardData) {
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
-        gbc.anchor = GridBagConstraints.WEST;
-        gbc.gridx = 0;
-        gbc.gridy = 0;
+	/**
+	 * Loads leaderboard data from the database and organizes it by difficulty
+	 * level. Data is stored in a {@code Map} with difficulty levels as keys and a
+	 * list of player scores as values.
+	 */
+	private void loadLeaderboard() {
+		Map<String, List<PlayerScore>> leaderboardData = new HashMap<>();
 
-        for (Map.Entry<String, List<PlayerScore>> entry : leaderboardData.entrySet()) {
-            String difficulty = entry.getKey();
-            List<PlayerScore> scores = entry.getValue();
+		try (Connection conn = DatabaseConnection.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(
+						"SELECT name, total_score, difficulty FROM players ORDER BY difficulty, total_score DESC")) {
 
-            JLabel difficultyLabel = new JLabel(difficulty + " Mode Leaderboard");
-            difficultyLabel.setFont(new Font("Courier New", Font.BOLD, 20));
-            difficultyLabel.setForeground(Color.WHITE);
-            contentPane.add(difficultyLabel, gbc);
-            gbc.gridy++;
+			ResultSet rs = stmt.executeQuery();
 
-            for (PlayerScore player : scores) {
-                JLabel playerLabel = new JLabel(player.username + " - " + player.totalScore);
-                playerLabel.setFont(new Font("Courier New", Font.PLAIN, 18));
-                playerLabel.setForeground(Color.LIGHT_GRAY);
-                contentPane.add(playerLabel, gbc);
-                gbc.gridy++;
-            }
+			while (rs.next()) {
+				String username = rs.getString("name");
+				int totalScore = rs.getInt("total_score");
+				String difficulty = rs.getString("difficulty");
 
-            gbc.gridy++; 
-        }
-    }
+				leaderboardData.computeIfAbsent(difficulty, k -> new ArrayList<>())
+						.add(new PlayerScore(username, totalScore));
+			}
 
-    public static void main(String[] args) {
-        EventQueue.invokeLater(() -> {
-            try {
-                Leaderboard frame = new Leaderboard();
-                frame.setVisible(true);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        });
-    }
+		} catch (SQLException e) {
+			e.printStackTrace();
+			JOptionPane.showMessageDialog(this, "Error loading leaderboard data.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
 
-    private static class PlayerScore {
-        String username;
-        int totalScore;
+		displayLeaderboard(leaderboardData);
+	}
 
-        public PlayerScore(String username, int totalScore) {
-            this.username = username;
-            this.totalScore = totalScore;
-        }
-    }
+	/**
+	 * Displays the leaderboard data on the GUI, grouping scores by difficulty
+	 * levels.
+	 * 
+	 * @param leaderboardData A map containing difficulty levels as keys and lists
+	 *                        of player scores as values.
+	 */
+	private void displayLeaderboard(Map<String, List<PlayerScore>> leaderboardData) {
+		GridBagConstraints gbc = new GridBagConstraints();
+		gbc.insets = new Insets(10, 10, 10, 10);
+		gbc.anchor = GridBagConstraints.WEST;
+		gbc.gridx = 0;
+		gbc.gridy = 0;
+
+		for (Map.Entry<String, List<PlayerScore>> entry : leaderboardData.entrySet()) {
+			String difficulty = entry.getKey();
+			List<PlayerScore> scores = entry.getValue();
+
+			JLabel difficultyLabel = new JLabel(difficulty + " Mode Leaderboard");
+			difficultyLabel.setFont(new Font("Courier New", Font.BOLD, 25));
+			difficultyLabel.setForeground(Color.BLACK);
+			contentPane.add(difficultyLabel, gbc);
+			gbc.gridy++;
+
+			for (PlayerScore player : scores) {
+				JLabel playerLabel = new JLabel(player.username + " - " + player.totalScore);
+				playerLabel.setFont(new Font("Courier New", Font.PLAIN, 18));
+				playerLabel.setForeground(Color.BLACK);
+				contentPane.add(playerLabel, gbc);
+				gbc.gridy++;
+			}
+
+			gbc.gridy++;
+		}
+	}
+
+	/**
+	 * Launches the leaderboard UI.
+	 * 
+	 * @param args Command-line arguments (not used).
+	 */
+
+	public static void main(String[] args) {
+		EventQueue.invokeLater(() -> {
+			try {
+				Leaderboard frame = new Leaderboard();
+				frame.setVisible(true);
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		});
+	}
+
+	/**
+	 * The {@code PlayerScore} class represents a player's score entry in the
+	 * leaderboard.
+	 */
+
+	private static class PlayerScore {
+		String username;
+		int totalScore;
+
+		/**
+		 * Constructs a {@code PlayerScore} object with a username and total score.
+		 * 
+		 * @param username   The player's username.
+		 * @param totalScore The player's total score.
+		 */
+
+		public PlayerScore(String username, int totalScore) {
+			this.username = username;
+			this.totalScore = totalScore;
+		}
+	}
 }

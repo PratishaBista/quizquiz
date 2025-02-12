@@ -26,6 +26,11 @@ public class AdminLogin extends JFrame {
             }
         });
     }
+    
+    /**
+     * Constructor for AdminLogin class. Sets up the login window UI and initializes components.
+     * It defines the layout, components like labels, text fields, buttons, and their actions.
+     */
 
     public AdminLogin() {
         setTitle("QuizUp - Admin Login");
@@ -34,7 +39,7 @@ public class AdminLogin extends JFrame {
         
         contentPane = new JPanel();
         contentPane.setLayout(new GridBagLayout()); 
-        contentPane.setBackground(new Color(25, 25, 25)); 
+        contentPane.setBackground(Color.BLACK); 
         setContentPane(contentPane);
         
         GridBagConstraints gbc = new GridBagConstraints();
@@ -83,6 +88,11 @@ public class AdminLogin extends JFrame {
         gbc.gridx = 0; gbc.gridy = 5;
         contentPane.add(loginButton, gbc);
     }
+    
+    /**
+     * Authenticates the admin using the email and password entered in the login form.
+     * It checks the credentials against the database and grants access if valid.
+     */
 
     private void authenticateAdmin() {
         String email = emailField.getText();

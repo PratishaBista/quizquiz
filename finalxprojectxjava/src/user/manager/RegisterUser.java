@@ -9,14 +9,29 @@ import javax.swing.*;
 import db.connection.tester.DatabaseConnection;
 import quiz.implementation.SessionManager;
 import quiz.implementation.UserHomepage;
-
+/**
+ * The {@code RegisterUser} class represents a GUI-based registration and login system 
+ * for a quiz application. Users can register with a nickname and select a difficulty level,
+ * or log in if they have already registered.
+ *
+ * <p>The class extends {@code JFrame} and provides a structured UI with components 
+ * for both registration and login functionalities.</p>
+ *
+ * <p>It interacts with a database to store and retrieve user information and utilizes
+ * {@code SessionManager} to maintain user sessions.</p>
+ *
+ * @author Pratisha Bista
+ * @version 1.0
+ * @since 2025
+ */
 public class RegisterUser extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JPanel contentPane;
     private JTextField nameField;
-    private JComboBox<String> difficultyComboBox;
+    private JComboBox<String> registerDifficultyComboBox;
     private JTextField loginNameField;
+    private JComboBox<String> loginDifficultyComboBox;
     private JButton loginButton;
 
     public static void main(String[] args) {
@@ -29,6 +44,10 @@ public class RegisterUser extends JFrame {
             }
         });
     }
+    /**
+     * Constructs the {@code RegisterUser} frame with UI components for user registration and login.
+     * It sets up the main layout, including text fields, buttons, and combo boxes for difficulty selection.
+     */
 
     public RegisterUser() {
         setTitle("QuizUp - Player Registration & Login");
@@ -37,7 +56,7 @@ public class RegisterUser extends JFrame {
 
         contentPane = new JPanel();
         contentPane.setLayout(new GridBagLayout());
-        contentPane.setBackground(new Color(25, 25, 25));
+        contentPane.setBackground(new Color(240, 248, 255));
         setContentPane(contentPane);
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -46,167 +65,199 @@ public class RegisterUser extends JFrame {
 
         JLabel titleLabel = new JLabel("QuizUp - Player Registration & Login");
         titleLabel.setFont(new Font("Courier New", Font.BOLD, 60));
-        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setForeground(Color.BLACK);
         contentPane.add(titleLabel, gbc);
 
-        JLabel nameLabel = new JLabel("Enter your nickname:");
-        nameLabel.setFont(new Font("Courier New", Font.PLAIN, 25));
-        nameLabel.setForeground(Color.WHITE);
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new GridBagLayout());
+        mainPanel.setBackground(new Color(245, 250, 255));
         gbc.gridy = 1;
-        contentPane.add(nameLabel, gbc);
+        contentPane.add(mainPanel, gbc);
+
+        JPanel registerPanel = new JPanel();
+        registerPanel.setLayout(new GridBagLayout());
+        registerPanel.setBackground(new Color(173, 216, 230)); 
+        GridBagConstraints registerGbc = new GridBagConstraints();
+        registerGbc.insets = new Insets(10, 10, 10, 10);
+        registerGbc.anchor = GridBagConstraints.CENTER;
+        
+        JLabel nameLabel = new JLabel("Enter your nickname:");
+        nameLabel.setFont(new Font("Courier New", Font.BOLD, 20));
+        nameLabel.setForeground(Color.BLACK);
+        registerGbc.gridy = 0;
+        registerPanel.add(nameLabel, registerGbc);
 
         nameField = new JTextField(20);
         nameField.setFont(new Font("Roboto", Font.PLAIN, 18));
-        gbc.gridy = 2;
-        contentPane.add(nameField, gbc);
+        registerGbc.gridy = 1;
+        registerPanel.add(nameField, registerGbc);
 
         JLabel difficultyLabel = new JLabel("Choose Difficulty Level:");
-        difficultyLabel.setFont(new Font("Courier New", Font.PLAIN, 25));
-        difficultyLabel.setForeground(Color.WHITE);
-        gbc.gridy = 3;
-        contentPane.add(difficultyLabel, gbc);
+        difficultyLabel.setFont(new Font("Courier New", Font.BOLD, 20));
+        difficultyLabel.setForeground(Color.BLACK);
+        registerGbc.gridy = 2;
+        registerPanel.add(difficultyLabel, registerGbc);
 
-        difficultyComboBox = new JComboBox<>(new String[] { "Easy", "Medium", "Hard" });
-        difficultyComboBox.setFont(new Font("Roboto", Font.PLAIN, 18));
-        difficultyComboBox.setBackground(Color.ORANGE);
-        difficultyComboBox.setForeground(Color.BLACK);
-        gbc.gridy = 4;
-        contentPane.add(difficultyComboBox, gbc);
+        registerDifficultyComboBox = new JComboBox<>(new String[]{"Easy", "Medium", "Hard"});
+        registerDifficultyComboBox.setFont(new Font("Roboto", Font.PLAIN, 18));
+        registerDifficultyComboBox.setBackground(new Color(80, 200, 120));
+        registerDifficultyComboBox.setForeground(Color.BLACK);
+        registerGbc.gridy = 3;
+        registerPanel.add(registerDifficultyComboBox, registerGbc);
 
         JButton registerButton = new JButton("Register me!");
         registerButton.setFont(new Font("Courier New", Font.BOLD, 20));
-        registerButton.setBackground(Color.GREEN);
+        registerButton.setBackground(Color.LIGHT_GRAY);
         registerButton.setForeground(Color.BLACK);
         registerButton.setFocusPainted(false);
         registerButton.addActionListener(this::registerPlayer);
-        gbc.gridy = 5;
-        contentPane.add(registerButton, gbc);
+        registerGbc.gridy = 4;
+        registerPanel.add(registerButton, registerGbc);
 
-        // Login section
-        JLabel loginLabel = new JLabel("Or login using username:");
-        loginLabel.setFont(new Font("Courier New", Font.PLAIN, 25));
-        loginLabel.setForeground(Color.WHITE);
-        gbc.gridy = 6;
-        contentPane.add(loginLabel, gbc);
+        JPanel loginPanel = new JPanel();
+        loginPanel.setLayout(new GridBagLayout());
+        loginPanel.setBackground(new Color(173, 216, 230)); 
+        GridBagConstraints loginGbc = new GridBagConstraints();
+        loginGbc.insets = new Insets(10, 10, 10, 10);
+        loginGbc.anchor = GridBagConstraints.CENTER;
+        
+        JLabel loginLabel = new JLabel("Enter your nickname:");
+        loginLabel.setFont(new Font("Courier New", Font.BOLD, 20));
+        loginLabel.setForeground(Color.BLACK);
+        loginGbc.gridy = 0;
+        loginPanel.add(loginLabel, loginGbc);
 
         loginNameField = new JTextField(20);
         loginNameField.setFont(new Font("Roboto", Font.PLAIN, 18));
-        gbc.gridy = 7;
-        contentPane.add(loginNameField, gbc);
+        loginGbc.gridy = 1;
+        loginPanel.add(loginNameField, loginGbc);
 
-        // Difficulty ComboBox for login
-        JLabel loginDifficultyLabel = new JLabel("Select Difficulty Level:");
-        loginDifficultyLabel.setFont(new Font("Courier New", Font.PLAIN, 25));
-        loginDifficultyLabel.setForeground(Color.WHITE);
-        gbc.gridy = 8;
-        contentPane.add(loginDifficultyLabel, gbc);
+        JLabel loginDifficultyLabel = new JLabel("Choose Difficulty Level:");
+        loginDifficultyLabel.setFont(new Font("Courier New", Font.BOLD, 20));
+        loginDifficultyLabel.setForeground(Color.BLACK);
+        loginGbc.gridy = 2;
+        loginPanel.add(loginDifficultyLabel, loginGbc);
 
-        difficultyComboBox = new JComboBox<>(new String[] { "Easy", "Medium", "Hard" });
-        difficultyComboBox.setFont(new Font("Roboto", Font.PLAIN, 18));
-        difficultyComboBox.setBackground(Color.ORANGE);
-        difficultyComboBox.setForeground(Color.BLACK);
-        gbc.gridy = 9;
-        contentPane.add(difficultyComboBox, gbc);
+        loginDifficultyComboBox = new JComboBox<>(new String[]{"Easy", "Medium", "Hard"});
+        loginDifficultyComboBox.setFont(new Font("Roboto", Font.PLAIN, 18));
+        loginDifficultyComboBox.setBackground(new Color(80, 200, 120));
+        loginDifficultyComboBox.setForeground(Color.BLACK);
+        loginGbc.gridy = 3;
+        loginPanel.add(loginDifficultyComboBox, loginGbc);
 
         loginButton = new JButton("Login");
         loginButton.setFont(new Font("Courier New", Font.BOLD, 20));
-        loginButton.setBackground(Color.BLUE);
+        loginButton.setBackground(Color.LIGHT_GRAY);
         loginButton.setForeground(Color.BLACK);
         loginButton.setFocusPainted(false);
         loginButton.addActionListener(this::loginPlayer);
-        gbc.gridy = 10;
-        contentPane.add(loginButton, gbc);
+        loginGbc.gridy = 4;
+        loginPanel.add(loginButton, loginGbc);
+
+        gbc.gridx = 0;
+        mainPanel.add(registerPanel, gbc); 
+        gbc.gridx = 1;
+        mainPanel.add(loginPanel, gbc); 
     }
+    /**
+     * Handles the registration process for a new player.
+     *
+     * @param e The action event triggered by clicking the register button.
+     */
 
     private void registerPlayer(ActionEvent e) {
         String name = nameField.getText().trim();
-        String difficulty = (String) difficultyComboBox.getSelectedItem();
+        String difficulty = (String) registerDifficultyComboBox.getSelectedItem();
 
         if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Name cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        if (difficulty == null || difficulty.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please select a difficulty level.", "Error",
-                    JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
         try (Connection conn = DatabaseConnection.getConnection()) {
-            if (isPlayerExists(conn, name)) {
-                JOptionPane.showMessageDialog(this, "Player already registered.", "Error", JOptionPane.ERROR_MESSAGE);
+            if (isPlayerExists(conn, name, difficulty)) {
+                JOptionPane.showMessageDialog(this, "Player already registered for this difficulty.", "Error", JOptionPane.ERROR_MESSAGE);
             } else {
                 registerNewPlayer(conn, name, difficulty);
-                SessionManager.setCurrentPlayer(name, difficulty, 0); // Initialize SessionManager
-                JOptionPane.showMessageDialog(this, "Player registered successfully!", "Success",
-                        JOptionPane.INFORMATION_MESSAGE);
+                SessionManager.setCurrentPlayer(name, difficulty);
+                JOptionPane.showMessageDialog(this, "Player registered successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                 this.dispose();
                 new UserHomepage().setVisible(true);
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Database connection error: " + ex.getMessage(), "Error",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void loginPlayer(ActionEvent e) {
-        String name = loginNameField.getText().trim();
-
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Name cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        try (Connection conn = DatabaseConnection.getConnection()) {
-            if (isPlayerExists(conn, name)) {
-                // Fetch difficulty and score from the database
-                String query = "SELECT difficulty, total_score FROM players WHERE name = ?";
-                PreparedStatement stmt = conn.prepareStatement(query);
-                stmt.setString(1, name);
-                ResultSet rs = stmt.executeQuery();
-
-                String selectedDifficulty = (String) difficultyComboBox.getSelectedItem();
-                String difficultyToUse = selectedDifficulty != null ? selectedDifficulty : "";
-
-                if (rs.next()) {
-                    String fetchedDifficulty = rs.getString("difficulty");
-                    int score = rs.getInt("total_score");
-
-                    // If the fetched difficulty is different from the selected difficulty, update the difficulty
-                    if (difficultyToUse.isEmpty()) {
-                        difficultyToUse = fetchedDifficulty;  // Use the difficulty from the database if no selection was made
-                    }
-
-                    // Use the selected or fetched difficulty
-                    SessionManager.setCurrentPlayer(name, difficultyToUse, score);
-
-                    // Log a message confirming login and difficulty
-                    JOptionPane.showMessageDialog(this, "Login successful! Welcome back, " + name + " (Difficulty: " + difficultyToUse + ")", "Success", JOptionPane.INFORMATION_MESSAGE);
-
-                    // Close this window and open the user's homepage
-                    this.dispose();
-                    new UserHomepage().setVisible(true);
-                }
-            } else {
-                JOptionPane.showMessageDialog(this, "Player not found. Please register first.", "Error", JOptionPane.ERROR_MESSAGE);
             }
         } catch (Exception ex) {
             ex.printStackTrace();
             JOptionPane.showMessageDialog(this, "Database connection error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+    /**
+     * Handles the login process for an existing player.
+     *
+     * @param e The action event triggered by clicking the login button.
+     */
 
-    private boolean isPlayerExists(Connection conn, String name) throws Exception {
-        String query = "SELECT * FROM players WHERE name = ?";
+    private void loginPlayer(ActionEvent e) {
+        String name = loginNameField.getText().trim();
+        String selectedDifficulty = (String) loginDifficultyComboBox.getSelectedItem();
+
+        if (name.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Name cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String query = "SELECT total_score FROM players WHERE name = ? AND difficulty = ?";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, name);
+            stmt.setString(2, selectedDifficulty);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                int totalScore = rs.getInt("total_score");
+                SessionManager.setCurrentPlayer(name, selectedDifficulty);
+                System.out.println("Player logged in: " + name + " (Difficulty: " + selectedDifficulty + ")");
+                System.out.println("Existing Total Score: " + totalScore);
+                this.dispose();
+                new UserHomepage().setVisible(true);
+            } else {
+                registerNewPlayer(conn, name, selectedDifficulty);
+                SessionManager.setCurrentPlayer(name, selectedDifficulty);
+                System.out.println("New difficulty level created for player: " + name + " (Difficulty: " + selectedDifficulty + ")");
+                this.dispose();
+                new UserHomepage().setVisible(true);
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Database connection error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    /**
+     * Checks if a player with the given nickname and difficulty already exists in the database.
+     *
+     * @param conn The database connection.
+     * @param name The nickname of the player.
+     * @param difficulty The selected difficulty level.
+     * @return {@code true} if the player exists, otherwise {@code false}.
+     * @throws Exception If a database error occurs.
+     */
+
+    private boolean isPlayerExists(Connection conn, String name, String difficulty) throws Exception {
+        String query = "SELECT * FROM players WHERE name = ? AND difficulty = ?";
         try (PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setString(1, name);
+            stmt.setString(2, difficulty);
             try (ResultSet rs = stmt.executeQuery()) {
                 return rs.next();
             }
         }
     }
+    /**
+     * Registers a new player in the database with an initial score of zero.
+     *
+     * @param conn The database connection.
+     * @param name The nickname of the player.
+     * @param difficulty The selected difficulty level.
+     * @throws Exception If a database error occurs.
+     */
 
     private void registerNewPlayer(Connection conn, String name, String difficulty) throws Exception {
         String query = "INSERT INTO players (name, difficulty, total_score) VALUES (?, ?, ?)";

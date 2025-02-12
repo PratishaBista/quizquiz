@@ -1,88 +1,50 @@
 package quiz.implementation;
 
-import db.connection.tester.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-
 public class SessionManager {
-    private static String playerName;
-    private static String difficulty;
-    private static int totalScore;
+	private static String playerName;
+	private static String difficulty;
+    /**
+     * Sets the current player name and difficulty level for the session.
+     * This method checks if the provided name and difficulty are valid (not null or empty).
+     * If valid, it updates the session details; otherwise, it prints an error message.
+     *
+     * @param name the name of the player.
+     * @param diff the difficulty level selected by the player.
+     */
+	public static void setCurrentPlayer(String name, String diff) {
+		if (name == null || name.trim().isEmpty() || diff == null || diff.trim().isEmpty()) {
+			System.out.println("Invalid player name or difficulty.");
+			return;
+		}
 
-    private static final String SELECT_SCORE_QUERY = "SELECT total_score FROM players WHERE name = ? AND difficulty = ?";
-    private static final String UPDATE_SCORE_QUERY = "UPDATE players SET total_score = ? WHERE name = ? AND difficulty = ?";
+		playerName = name;
+		difficulty = diff;
 
-    public static void setCurrentPlayer(String name, String diff, int score) {
-        if (name == null || name.trim().isEmpty() || diff == null || diff.trim().isEmpty()) {
-            System.out.println("Invalid player name or difficulty.");
-            return;
-        }
+		System.out.println("Session Updated - Player: " + playerName + ", Difficulty: " + difficulty);
+	}
+    /**
+     * Retrieves the name of the current player.
+     *
+     * @return the name of the current player.
+     */
+	public static String getPlayerName() {
+		return playerName;
+	}
 
-        playerName = name;
-        difficulty = diff;
-
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(SELECT_SCORE_QUERY)) {
-            stmt.setString(1, name);
-            stmt.setString(2, diff);
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                totalScore = rs.getInt("total_score");  // Load score from database
-                System.out.println("Loaded score from DB: " + totalScore);
-            } else {
-                totalScore = score; // Default to provided score (usually 0)
-            }
-        } catch (Exception e) {
-            // Log error here (use a logger if in production)
-            e.printStackTrace();
-            totalScore = 0; // Fallback if database connection fails
-        }
-    }
-
-    // Get player name (nickname)
-    public static String getPlayerName() {
-        return playerName;
-    }
-
-    // Get difficulty level
+	/**
+     * Retrieves the difficulty level of the current session.
+     *
+     * @return the difficulty level of the current session.
+     */
     public static String getDifficulty() {
         return difficulty;
     }
 
-    // Get total score
-    public static int getTotalScore() {
-        return totalScore;
-    }
-
-    // Update total score in session and save it to the database
-    public static void setTotalScore(int score) {
-        if (score < 0) {
-            System.out.println("Invalid score value.");
-            return;
-        }
-
-        totalScore = score;
-
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(UPDATE_SCORE_QUERY)) {
-            stmt.setInt(1, totalScore);
-            stmt.setString(2, playerName);
-            stmt.setString(3, difficulty);
-            stmt.executeUpdate();
-
-            System.out.println("Updated score in DB: " + totalScore);
-        } catch (Exception e) {
-            // Log error here (use a logger if in production)
-            e.printStackTrace();
-        }
-    }
-    
-    // New method to clear session data (in case of log-out or reset)
+    /**
+     * Clears the current session by resetting the player name and difficulty to null.
+     */
     public static void clearSession() {
         playerName = null;
         difficulty = null;
-        totalScore = 0;
     }
 }

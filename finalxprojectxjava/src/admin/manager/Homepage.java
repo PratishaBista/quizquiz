@@ -11,13 +11,17 @@ public class Homepage extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 
+    /**
+     * Constructor for Homepage class. Sets up the UI components for the admin dashboard.
+     * It creates and adds buttons for adding questions and viewing reports.
+     */
 	public Homepage() {
 		setTitle("QuizUp - Admin Dashboard");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setExtendedState(JFrame.MAXIMIZED_BOTH);
 
 		contentPane = new JPanel(new GridBagLayout());
-		contentPane.setBackground(new Color(25, 25, 25));
+		contentPane.setBackground(Color.BLACK);
 		setContentPane(contentPane);
 
 		GridBagConstraints gbc = new GridBagConstraints();
@@ -40,6 +44,10 @@ public class Homepage extends JFrame {
 		contentPane.add(addQuestionButton, gbc);
 
 		addQuestionButton.addActionListener(new ActionListener() {
+            /**
+             * Action listener for the "Add Questions" button.
+             * When clicked, it opens the AddQuestions window and closes the current homepage.
+             */
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				AddQuestions addQuestions = new AddQuestions();
@@ -58,12 +66,40 @@ public class Homepage extends JFrame {
 		contentPane.add(viewReportsButton, gbc);
 
 		viewReportsButton.addActionListener(new ActionListener() {
+			/**
+             * Action listener for the "View Reports" button.
+             * When clicked, it opens the ViewReports window and closes the current homepage.
+             */
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				ViewReports viewReports = new ViewReports();
 
 				viewReports.setVisible(true);
 				dispose();
+			}
+		});
+		
+		
+		JButton logoutButton = new JButton("Logout");
+		logoutButton.setFont(new Font("Courier New", Font.BOLD, 25));
+		logoutButton.setBackground(Color.RED);
+		logoutButton.setForeground(Color.WHITE);
+		logoutButton.setFocusPainted(false);
+		logoutButton.setPreferredSize(new Dimension(150, 40));
+		gbc.gridx = 0;
+		gbc.gridy = 3;
+		contentPane.add(logoutButton, gbc);
+
+		logoutButton.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to log out?",
+						"Logout Confirmation", JOptionPane.YES_NO_OPTION);
+
+				if (confirm == JOptionPane.YES_OPTION) {
+					new AdminLogin().setVisible(true);
+					dispose();
+				}
 			}
 		});
 

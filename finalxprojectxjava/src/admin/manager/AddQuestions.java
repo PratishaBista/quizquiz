@@ -4,19 +4,33 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 import db.connection.tester.DatabaseConnection;
+import quiz.implementation.UserHomepage;
 
 import java.awt.*;
 import java.sql.*;
 
+/**
+ * The {@code AddQuestions} class provides a graphical user interface (GUI) for managing quiz questions.
+ * It allows admin to view, add, update, and delete questions stored in a database.
+ * The GUI is implemented using Java Swing components.
+ * <p>
+ * This class extends {@code JFrame} and contains a table to display questions, as well as buttons for performing CRUD operations.
+ * </p>
+ *
+ * @author Pratisha Bista
+ * @version 1.0
+ * @since [Date]
+ */
 public class AddQuestions extends JFrame {
-	/**
-	 * 
-	 */
+
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private DefaultTableModel tableModel;
 	private JPanel buttonPanel;
 
+    /**
+     * Constructs an {@code AddQuestions} frame with a table displaying questions and buttons for CRUD operations.
+     */
 	public AddQuestions() {
 		setTitle("Question Manager");
 		setSize(900, 500);
@@ -27,9 +41,7 @@ public class AddQuestions extends JFrame {
 		String[] columnNames = { "ID", "Question", "Option A", "Option B", "Option C", "Option D", "Correct Answer",
 				"Difficulty" };
 		tableModel = new DefaultTableModel(columnNames, 0) {
-			/**
-			 * 
-			 */
+
 			private static final long serialVersionUID = 1L;
 
 			@Override
@@ -65,23 +77,43 @@ public class AddQuestions extends JFrame {
 		deleteButton.setBackground(Color.decode("#F8F9FA"));
 		deleteButton.addActionListener(e -> deleteQuestion());
 		buttonPanel.add(deleteButton);
+		
+		JButton backButton = new JButton("←");
+		backButton.setFont(new Font("Arial", Font.BOLD, 18));
+		backButton.setBackground(new Color(200, 0, 0));
+		backButton.setForeground(Color.WHITE);
+		backButton.setFocusPainted(false);
+		backButton.setBorderPainted(false);
+		backButton.setPreferredSize(new Dimension(70, 30));
+		buttonPanel.add(backButton);
+		backButton.addActionListener(e -> {
+			dispose();
+			new Homepage().setVisible(true);
+		});
 
 		add(buttonPanel, BorderLayout.SOUTH);
 
 		fetchQuestions();
 	}
+    /**
+     * Adjusts the column widths of the question table to improve readability.
+     */
 
 	private void adjustTableColumnWidths() {
-		// Set custom column widths
-		table.getColumnModel().getColumn(0).setPreferredWidth(10); // ID column
-		table.getColumnModel().getColumn(1).setPreferredWidth(300); // Question column
-		table.getColumnModel().getColumn(2).setPreferredWidth(100); // Option A column
-		table.getColumnModel().getColumn(3).setPreferredWidth(100); // Option B column
-		table.getColumnModel().getColumn(4).setPreferredWidth(100); // Option C column
-		table.getColumnModel().getColumn(5).setPreferredWidth(100); // Option D column
-		table.getColumnModel().getColumn(6).setPreferredWidth(30); // Correct Answer column
-		table.getColumnModel().getColumn(7).setPreferredWidth(30); // Difficulty column
+	
+		table.getColumnModel().getColumn(0).setPreferredWidth(10); 
+		table.getColumnModel().getColumn(1).setPreferredWidth(300); 
+		table.getColumnModel().getColumn(2).setPreferredWidth(100); 
+		table.getColumnModel().getColumn(3).setPreferredWidth(100); 
+		table.getColumnModel().getColumn(4).setPreferredWidth(100);
+		table.getColumnModel().getColumn(5).setPreferredWidth(100);
+		table.getColumnModel().getColumn(6).setPreferredWidth(30); 
+		table.getColumnModel().getColumn(7).setPreferredWidth(30); 
 	}
+	
+    /**
+     * Fetches the list of questions from the database and populates the table.
+     */
 
 	private void fetchQuestions() {
 		tableModel.setRowCount(0);
@@ -99,6 +131,9 @@ public class AddQuestions extends JFrame {
 			e.printStackTrace();
 		}
 	}
+    /**
+     * Adds a new question to the database and updates the table.
+     */
 
 	private void addNewQuestion() {
 		String question = JOptionPane.showInputDialog(this, "Enter the question:");
@@ -139,6 +174,10 @@ public class AddQuestions extends JFrame {
 			e.printStackTrace();
 		}
 	}
+	
+    /**
+     * Updates the selected question in the database and refreshes the table.
+     */
 
 	private void updateQuestion() {
 		int selectedRow = table.getSelectedRow();
@@ -280,6 +319,9 @@ public class AddQuestions extends JFrame {
 			e.printStackTrace();
 		}
 	}
+    /**
+     * Deletes the selected question from the database and updates the table.
+     */
 
 	private void deleteQuestion() {
 		int selectedRow = table.getSelectedRow();
