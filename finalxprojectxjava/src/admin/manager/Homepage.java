@@ -35,8 +35,8 @@ public class Homepage extends JFrame {
 		contentPane.add(titleLabel, gbc);
 
 		JButton addQuestionButton = new JButton("Add Questions");
-		addQuestionButton.setFont(new Font("Arial", Font.BOLD, 20));
-		addQuestionButton.setBackground(new Color(50, 205, 50));
+		addQuestionButton.setFont(new Font("Courier New", Font.BOLD, 25));
+		addQuestionButton.setBackground(new Color(80, 200, 120));
 		addQuestionButton.setForeground(Color.WHITE);
 		addQuestionButton.setFocusPainted(false);
 		gbc.gridx = 0;
@@ -57,7 +57,7 @@ public class Homepage extends JFrame {
 		});
 
 		JButton viewReportsButton = new JButton("View Reports");
-		viewReportsButton.setFont(new Font("Arial", Font.BOLD, 20));
+		viewReportsButton.setFont(new Font("Courier New", Font.BOLD, 25));
 		viewReportsButton.setBackground(new Color(70, 130, 180));
 		viewReportsButton.setForeground(Color.WHITE);
 		viewReportsButton.setFocusPainted(false);
@@ -82,7 +82,7 @@ public class Homepage extends JFrame {
 		
 		JButton logoutButton = new JButton("Logout");
 		logoutButton.setFont(new Font("Courier New", Font.BOLD, 25));
-		logoutButton.setBackground(Color.RED);
+		logoutButton.setBackground(Color.decode("#D1006C"));
 		logoutButton.setForeground(Color.WHITE);
 		logoutButton.setFocusPainted(false);
 		logoutButton.setPreferredSize(new Dimension(150, 40));

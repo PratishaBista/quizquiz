@@ -38,7 +38,7 @@ public class Leaderboard extends JFrame {
 
 		JButton backButton = new JButton("←");
 		backButton.setFont(new Font("Arial", Font.BOLD, 18));
-		backButton.setBackground(new Color(200, 0, 0));
+		backButton.setBackground(Color.decode("#D1006C"));
 		backButton.setForeground(Color.WHITE);
 		backButton.setFocusPainted(false);
 		backButton.setBorderPainted(false);

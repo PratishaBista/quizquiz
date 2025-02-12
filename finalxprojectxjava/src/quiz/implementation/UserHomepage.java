@@ -87,7 +87,7 @@ public class UserHomepage extends JFrame {
 
 		JButton logoutButton = new JButton("Logout");
 		logoutButton.setFont(new Font("Courier New", Font.BOLD, 25));
-		logoutButton.setBackground(Color.RED);
+		logoutButton.setBackground(Color.decode("#D1006C"));
 		logoutButton.setForeground(Color.WHITE);
 		logoutButton.setFocusPainted(false);
 		logoutButton.setPreferredSize(new Dimension(150, 40));

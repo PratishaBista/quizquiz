@@ -1,21 +1,27 @@
 package admin.manager;
 
-import quiz.implementation.ViewPlayers;  
+import java.awt.event.*;
+import quiz.implementation.ViewPlayers;
 
 public class ViewReports extends ViewPlayers {  
     private static final long serialVersionUID = 1L;
 
+    public ViewReports() {
+        super(); 
+        setTitle("QuizUp - View Player's Reports"); 
+
+        for (ActionListener listener : backButton.getActionListeners()) {
+            backButton.removeActionListener(listener);
+        }
+
+        backButton.addActionListener(e -> {
+            dispose();
+            new Homepage().setVisible(true);
+        });
+    }
+
     public static void main(String[] args) {
         ViewReports frame = new ViewReports();
         frame.setVisible(true);
-    }
-    
-    /**
-     * Constructor for the ViewReports class.
-     * Sets the title of the window to "QuizUp - View Player's Reports" and inherits UI features
-     * from the ViewPlayers class.
-     */
-    public ViewReports() {
-        setTitle("QuizUp - View Player's Reports"); 
     }
 }

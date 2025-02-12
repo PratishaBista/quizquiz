@@ -18,6 +18,7 @@ public class ViewPlayers extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	protected JButton backButton;
 	private JButton generateReportButton;
 	private JPanel buttonPanel;
 
@@ -38,9 +39,9 @@ public class ViewPlayers extends JFrame {
 		contentPane.setBackground(Color.BLACK);
 		setContentPane(contentPane);
 
-		JButton backButton = new JButton("←");
+		backButton = new JButton("←");
 		backButton.setFont(new Font("Arial", Font.BOLD, 18));
-		backButton.setBackground(new Color(200, 0, 0));
+		backButton.setBackground(Color.decode("#D1006C"));
 		backButton.setForeground(Color.WHITE);
 		backButton.setFocusPainted(false);
 		backButton.setBorderPainted(false);
@@ -286,4 +287,8 @@ public class ViewPlayers extends JFrame {
 			this.overallScore = overallScore;
 		}
 	}
+
+//	public static void main(String[] args) {
+//		new ViewPlayers();
+//	}
 }

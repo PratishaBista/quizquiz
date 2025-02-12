@@ -54,11 +54,12 @@ public class PlayQuiz extends JFrame {
 		questionLabel.setBackground(new Color(240, 248, 255));
 		questionLabel.setFont(new Font("Courier New", Font.BOLD, 25));
 		questionLabel.setForeground(Color.BLACK);
-		questionLabel.setPreferredSize(new Dimension(600, 100));
-		questionLabel.setMaximumSize(new Dimension(600, 200));
+		questionLabel.setPreferredSize(new Dimension(700, 200));
+		questionLabel.setMaximumSize(new Dimension(1200, 300));
 		questionLabel.setText(
-				"<html><body style='text-align: center; font-size: 2px; font-family:Courier New; font-weight: bold'>"
-						+ "Questions" + "</body></html>");
+				"<html><body style='text-align: center; font-size: 20px; font-family:Courier New; font-weight: bold'>"
+						+ "Questions Which influential 20th-century Nepali poet revolutionized modern poetry with free-verse compositions and themes of nationalism and social consciousness Which script is used to write the Nepali language?"
+						+ "</body></html>");
 
 		gbc.gridx = 0;
 		gbc.gridy = 0;
@@ -104,12 +105,12 @@ public class PlayQuiz extends JFrame {
 		buttonPanel.setBackground(new Color(240, 248, 255));
 
 		nextButton = new JButton("Next");
-		nextButton.setBackground(Color.DARK_GRAY);
+		nextButton.setBackground(new Color(80, 200, 120));
 		nextButton.setForeground(Color.WHITE);
 		nextButton.addActionListener(this::nextQuestion);
 
 		quitButton = new JButton("Quit");
-		quitButton.setBackground(Color.DARK_GRAY);
+		quitButton.setBackground(new Color(80, 200, 120));
 		quitButton.setForeground(Color.WHITE);
 		quitButton.addActionListener(e -> {
 			String playerName = SessionManager.getPlayerName();
